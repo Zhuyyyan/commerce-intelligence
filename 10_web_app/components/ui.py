@@ -39,7 +39,10 @@ def nav():
         html_block("""<div class="brand"><span class="mark"><svg width="28" height="28" viewBox="0 0 32 32"><path d="M5 25V16M13 25V10M21 25V5" stroke="white" stroke-width="4" stroke-linecap="round"/><circle cx="27" cy="23" r="3" fill="#63E4CE"/></svg></span>Commerce<br>Intelligence</div>
         <div class="eyebrow">运营工作台</div>""")
         st.radio('切换视图',['业务视图','研究视图'],horizontal=True,key='perspective',label_visibility='collapsed')
-        for label,(icon,_) in PAGES.items():
+        pages=PAGES if research() else dict(zip(['经营工作台','访客预测','经营决策','分析结果'],[('space_dashboard',0),('person_search',1),('tune',2),('analytics',3)]))
+        if state.active not in pages:
+            state.active=next(iter(pages))
+        for label,(icon,_) in pages.items():
             if st.button(label,icon=f':material/{icon}:',key='nav_'+label,
                          type='primary' if state.active==label else 'tertiary',width='stretch'):
                 state.active=label
@@ -63,6 +66,7 @@ def header(page,e):
     if 'PageValues' in i['feature_schema']:
         st.warning('仅限研究基准。页面价值（PageValues）可能依赖预测时点之后的信息，无法排除时间泄漏，也未证实已发生泄漏。不可直接用于实时部署。')
     st.title(page)
+    if not research():return
     if page=='经营总览': html_block(f'<div class="intro">{SUBTITLE}</div>')
     blocks=''.join(f'<div><b>{label}</b><span>{esc(body)}</span></div>' for label,body in zip(['能做什么','需要准备','操作后会怎样'],GUIDES[page]))
     html_block(f'<section class="guide">{blocks}</section>')
