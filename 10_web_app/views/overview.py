@@ -20,6 +20,12 @@ from components.ui import kpis,plot,table,BLUE,TEAL,GOLD,COLORS
 
 
 def show(e):
+    from components.ui import next_page
+    with st.container(border=True):
+        st.subheader('新手快速体验 · 3 分钟')
+        st.write('① 左侧保留默认模型　② 载入一个较高倾向的示例　③ 点击「分析这位访客」')
+        st.write('④ 比较两种运营策略　⑤ 为 12 个示例分配 3 个名额　⑥ 查看单客预测解释')
+        next_page('开始体验 · 选择示例','单条访客分析','无需上传文件，示例来自分组汇总。')
     split,perf,top=history()
     i=e.get_model_info()
     records=[]

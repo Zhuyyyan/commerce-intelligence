@@ -46,7 +46,7 @@ def nav():
                 st.rerun()
         st.divider()
         key=st.selectbox('选择分析模型',list(LABELS),index=list(LABELS).index(DEFAULT),
-                         format_func=LABELS.get,key='model')
+                         format_func=LABELS.get,key='model',help='初次体验可保留默认模型。切换后示例会按新模型重新评分。')
         st.caption('历史研究演示 · 不执行真实触达')
     return state.active,key
 
@@ -132,6 +132,24 @@ def init_session(e):
     return key,state[key]
 
 
+def next_page(label,target,tip):
+    if st.button(label,help=tip):
+        st.session_state.active=target
+        st.rerun()
+
+
+def profile_labels(e,sample):
+    scores=e.predict_proba(sample)
+    labels={}
+    for (_,r),p in zip(sample.iterrows(),scores):
+        rank=(sum(scores<p)+sum(scores==p)/2)/len(scores)
+        level='较低' if rank<1/3 else ('中等' if rank<2/3 else '较高')
+        pages=int(r.ProductRelated)
+        scene='快速浏览' if pages<=5 else ('多页浏览' if pages<=30 else '密集浏览')
+        labels[r.session_id]=f'{scene} · 商品页 {pages} 次 · {level}倾向 · {p:.2%} · {r.session_id}'
+    return labels
+
+
 def editor(e):
     key,old=init_session(e)
     sample=examples(e)
@@ -139,7 +157,8 @@ def editor(e):
         st.caption('示例使用分组汇总值，页面价值仅作离线基准。')
     else:
         st.caption('示例由训练群体的汇总统计构成，不对应真实访客。工程特征自动生成。')
-    name=st.selectbox('载入示例或已提交的会话',['当前会话']+sample.session_id.tolist(),key='sample_'+key)
+    name=st.selectbox('载入示例或已提交的会话',['当前会话']+sample.session_id.tolist(),key='sample_'+key,format_func=(lambda n,labels=profile_labels(e,sample):labels.get(n,n)),help='选择后自动填表，点击分析才会更新会话。')
+    st.caption('按当前模型对 12 个示例的原始概率分三档，同分同档。较高只表示组内靠前。浏览名称描述商品页访问次数，编辑后请以下方提交结果为准。')
     row=old if name=='当前会话' else sample[sample.session_id==name].iloc[0].to_dict()
     with st.form('edit_'+key+name):
         new={'session_id':st.text_input('会话编号 · session_id',str(row['session_id']),help=help_for('session_id'),key=key+name+'id')}
@@ -159,21 +178,21 @@ def editor(e):
                         new[c]=st.number_input(label,help=help_for(c),value=int(row[c]),step=1,key=wid)
                     else:
                         new[c]=st.number_input(label,help=help_for(c),value=float(row[c]),step=.01,format='%.8f',key=wid)
-        submit=st.form_submit_button('分析这位访客',type='primary')
+        submit=st.form_submit_button('分析这位访客',type='primary',help='用当前表单计算购买倾向，并将本次会话带到策略和解释页。')
     return key,new,submit
 
 
 def controls(prefix,lab=False):
     a,b=st.columns(2)
-    kind=a.selectbox('概率类型',['raw','platt','isotonic'],help='原始概率可用于全部规则。逻辑和保序校准只支持概率展示或贝叶斯决策。',format_func=PROB.get,key=prefix+'_kind')
+    kind=a.selectbox('概率类型',['raw','platt','isotonic'],help='购买概率是模型估计的购买可能性。校准用历史结果修正分数，让相近分数更贴近实际购买比例。原始概率可用于全部规则。逻辑和保序校准只支持概率展示或贝叶斯决策。',format_func=PROB.get,key=prefix+'_kind')
     offered=options(kind)
     if lab: offered=[k for k in offered if k!='display']
     policy=b.selectbox('决策规则',offered,help='概率严格超过阈值才判为 1。F1 平衡查准率和召回率，F2 更重视召回。经验成本使用训练集折外分数，理论决策依赖可靠概率。',format_func=RULE_ZH.get,key=prefix+'_rule_'+kind)
     fp,fn=1.,3.
     if lab or policy in ['empirical','bayes']:
         a,b=st.columns(2)
-        fp=a.number_input('误报成本 · C_FP',help=help_for('c_fp'),value=1.,format='%.4f',key=prefix+'fp')
-        fn=b.number_input('漏报成本 · C_FN',help=help_for('c_fn'),value=3.,format='%.4f',key=prefix+'fn')
+        fp=a.number_input('误报成本 · C_FP',help='选中了最终未购买的会话，每次多占多少相对资源。',value=1.,format='%.4f',key=prefix+'fp')
+        fn=b.number_input('漏报成本 · C_FN',help='错过最终购买的会话，每次算多少相对损失。',value=3.,format='%.4f',key=prefix+'fn')
         if fp<=0 or fn<=0:
             raise ValueError('两项成本均须为有限正数。')
     if kind!='raw': st.caption('校准概率不适用原始阈值。保序校准可能产生 0、1 和同分。')

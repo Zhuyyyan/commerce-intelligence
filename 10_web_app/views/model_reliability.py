@@ -19,7 +19,7 @@ def show(e):
         with st.expander('会话字段'):
             record_table(row)
         token=(e.info['model_version'],str(row))
-        if st.button('解释本次预测',type='primary'):
+        if st.button('解释本次预测',type='primary',help='SHAP 将预测与背景平均水平比较，显示各字段把原始输出推高或拉低了多少。首次计算需联网，贡献不代表因果。'):
             st.session_state.pop('explanation',None)
             with st.spinner('核对 UCI 背景并计算本次预测的特征贡献…'):
                 try:

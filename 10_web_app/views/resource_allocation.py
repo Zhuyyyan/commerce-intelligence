@@ -8,6 +8,9 @@ from services.history_service import history
 
 def show(e):
     st.caption('按原始（Raw） 购买倾向降序排列，同分按输入顺序。历史命中不代表真实营销增量收益。')
+    from components.ui import next_page
+    st.caption('体验 Top-K：选「新批次 · 无标签」，无需上传，把最多关注会话数改为 3。系统从 12 个示例中选分数最高的 3 条，独立于策略门槛。')
+    next_page('下一步 · 解释单客预测','预测解释与可信度','返回已提交的单条会话，查看哪些行为推高或拉低分数。')
     source=st.radio('数据来源',['历史测试集','新批次 · 无标签'],horizontal=True)
     if source=='历史测试集':
         top=history()[2]
