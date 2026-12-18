@@ -1,0 +1,73 @@
+﻿Scheme,Model,Unit,Rank,Feature,MeanAbsSHAP,SharePct
+Base,Gradient Boosting,log odds,1,PageValues,1.2478428588596404,48.619950827929934
+Base,Gradient Boosting,log odds,2,Month,0.5341509281325061,20.81222942144254
+Base,Gradient Boosting,log odds,3,ExitRates,0.12572845279851463,4.898782847001957
+Base,Gradient Boosting,log odds,4,VisitorType,0.1002085388930235,3.9044453385500626
+Base,Gradient Boosting,log odds,5,BounceRates,0.09964764253623784,3.8825910216440014
+Base,Gradient Boosting,log odds,6,ProductRelated_Duration,0.09674513007354224,3.769499848174709
+Base,Gradient Boosting,log odds,7,TrafficType,0.07851895121627023,3.059349596859052
+Base,Gradient Boosting,log odds,8,Administrative,0.07475225588968955,2.912587093662529
+Base,Gradient Boosting,log odds,9,Administrative_Duration,0.07180097785984631,2.7975958576493185
+Base,Gradient Boosting,log odds,10,ProductRelated,0.05286284681670368,2.0597056709538974
+Base,Gradient Boosting,log odds,11,Informational,0.045643003094382587,1.7783974563239056
+Base,Gradient Boosting,log odds,12,Informational_Duration,0.016486597055632154,0.6423705777322499
+Base,Gradient Boosting,log odds,13,Browser,0.010293138086786493,0.40105359748742514
+Base,Gradient Boosting,log odds,14,Region,0.005794826026046648,0.22578496518405586
+Base,Gradient Boosting,log odds,15,OperatingSystems,0.0031219148375466466,0.12163979207222929
+Base,Gradient Boosting,log odds,16,Weekend,0.001634598485156894,0.06368918763085724
+Base,Gradient Boosting,log odds,17,SpecialDay,0.0012916521167010068,0.050326899701285566
+Engineered,Gradient Boosting,log odds,1,PageValues,1.2656028987354007,42.54092639769878
+Engineered,Gradient Boosting,log odds,2,Month,0.5203929521098314,17.492057181368633
+Engineered,Gradient Boosting,log odds,3,ProductRelatedPageShare,0.22347413581848144,7.511674296212989
+Engineered,Gradient Boosting,log odds,4,ExitRates,0.16003970567132347,5.379441961199668
+Engineered,Gradient Boosting,log odds,5,ProductRelatedDurationShare,0.15562651595672128,5.231100661558552
+Engineered,Gradient Boosting,log odds,6,Administrative_Duration,0.11210499248715818,3.7682042597848344
+Engineered,Gradient Boosting,log odds,7,VisitorType,0.09750447654833087,3.277434623793397
+Engineered,Gradient Boosting,log odds,8,BounceRates,0.08084826669597998,2.717566597178182
+Engineered,Gradient Boosting,log odds,9,TrafficType,0.07658089457331925,2.5741266891603547
+Engineered,Gradient Boosting,log odds,10,ProductRelated_Duration,0.07452550241878722,2.5050384416130997
+Engineered,Gradient Boosting,log odds,11,ProductRelated,0.048466137623097746,1.6291005618469274
+Engineered,Gradient Boosting,log odds,12,Administrative,0.04415945885472407,1.4843394328332522
+Engineered,Gradient Boosting,log odds,13,Informational,0.039201077122874566,1.3176725007986694
+Engineered,Gradient Boosting,log odds,14,Region,0.03083567939721048,1.0364849582523128
+Engineered,Gradient Boosting,log odds,15,Informational_Duration,0.020277627792665738,0.6815953663741364
+Engineered,Gradient Boosting,log odds,16,AverageProductPageDuration,0.014058539652675391,0.4725520945165207
+Engineered,Gradient Boosting,log odds,17,Browser,0.010382079050466418,0.3489745963621728
+Engineered,Gradient Boosting,log odds,18,OperatingSystems,0.0005416294071823358,0.018205881772865817
+Engineered,Gradient Boosting,log odds,19,Weekend,0.000401732337474823,0.013503497674640638
+Engineered,Gradient Boosting,log odds,20,SpecialDay,0.0,0.0
+Base without PageValues,Gradient Boosting,log odds,1,ExitRates,0.47186703444290673,24.952819745459745
+Base without PageValues,Gradient Boosting,log odds,2,ProductRelated_Duration,0.3306756978675537,17.486474961817947
+Base without PageValues,Gradient Boosting,log odds,3,Administrative,0.2600591508984892,13.75219848360158
+Base without PageValues,Gradient Boosting,log odds,4,Month,0.23841508344336879,12.607637676543257
+Base without PageValues,Gradient Boosting,log odds,5,BounceRates,0.11655182599756402,6.163381827584082
+Base without PageValues,Gradient Boosting,log odds,6,TrafficType,0.10105726527132561,5.344013334734457
+Base without PageValues,Gradient Boosting,log odds,7,VisitorType,0.09093271377244033,4.808616517167884
+Base without PageValues,Gradient Boosting,log odds,8,Administrative_Duration,0.06802656803203748,3.5973156972275584
+Base without PageValues,Gradient Boosting,log odds,9,ProductRelated,0.04894950019210111,2.5885005007096598
+Base without PageValues,Gradient Boosting,log odds,10,OperatingSystems,0.04433856678704033,2.344669544706053
+Base without PageValues,Gradient Boosting,log odds,11,SpecialDay,0.04093232409596443,2.1645438871041116
+Base without PageValues,Gradient Boosting,log odds,12,Informational_Duration,0.03689935507371091,1.9512762890187203
+Base without PageValues,Gradient Boosting,log odds,13,Informational,0.03342043349949643,1.7673072964561167
+Base without PageValues,Gradient Boosting,log odds,14,Browser,0.006001593268103898,0.3173704965030375
+Base without PageValues,Gradient Boosting,log odds,15,Region,0.002880088071189821,0.152302053853571
+Base without PageValues,Gradient Boosting,log odds,16,Weekend,2.972119115293026e-05,0.0015716875122141094
+Engineered without PageValues,Random Forest,probability,1,ExitRates,0.03771538240553775,17.177685446741293
+Engineered without PageValues,Random Forest,probability,2,Month,0.023217955506794254,10.574749902405504
+Engineered without PageValues,Random Forest,probability,3,ProductRelated_Duration,0.01885183880474573,8.586177215401785
+Engineered without PageValues,Random Forest,probability,4,BounceRates,0.014757679544981844,6.721469092416904
+Engineered without PageValues,Random Forest,probability,5,VisitorType,0.014687850968290554,6.689665269968574
+Engineered without PageValues,Random Forest,probability,6,AverageProductPageDuration,0.014138584158192753,6.439498577006456
+Engineered without PageValues,Random Forest,probability,7,Administrative,0.013432161672389713,6.117754437621887
+Engineered without PageValues,Random Forest,probability,8,ProductRelatedPageShare,0.011898910159612724,5.419426314787948
+Engineered without PageValues,Random Forest,probability,9,TrafficType,0.0108996934073776,4.96432736130394
+Engineered without PageValues,Random Forest,probability,10,ProductRelated,0.010031148628453031,4.568743701343884
+Engineered without PageValues,Random Forest,probability,11,ProductRelatedDurationShare,0.009854725083063851,4.488390594075661
+Engineered without PageValues,Random Forest,probability,12,Administrative_Duration,0.008590109761634277,3.9124143526294852
+Engineered without PageValues,Random Forest,probability,13,OperatingSystems,0.006423092604554289,2.9254340621540016
+Engineered without PageValues,Random Forest,probability,14,Informational_Duration,0.005478730595649428,2.495319013540878
+Engineered without PageValues,Random Forest,probability,15,Browser,0.005003976832838083,2.2790897118055553
+Engineered without PageValues,Random Forest,probability,16,Region,0.00491907255775095,2.2404195767702486
+Engineered without PageValues,Random Forest,probability,17,Informational,0.0040281746270635355,1.8346550466920886
+Engineered without PageValues,Random Forest,probability,18,Weekend,0.003934686357099217,1.7920752823630572
+Engineered without PageValues,Random Forest,probability,19,SpecialDay,0.001696553717743797,0.7727050409708537

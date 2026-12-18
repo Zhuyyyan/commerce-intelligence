@@ -1,0 +1,2426 @@
+{
+  "base": {
+    "model_id": "base",
+    "scheme": "Base",
+    "model_name": "Gradient Boosting",
+    "model_version": "04-0c56eb54b1cc",
+    "feature_schema": [
+      "Administrative",
+      "Administrative_Duration",
+      "Informational",
+      "Informational_Duration",
+      "ProductRelated",
+      "ProductRelated_Duration",
+      "BounceRates",
+      "ExitRates",
+      "PageValues",
+      "SpecialDay",
+      "Month",
+      "OperatingSystems",
+      "Browser",
+      "Region",
+      "TrafficType",
+      "VisitorType",
+      "Weekend"
+    ],
+    "feature_count": 17,
+    "model_path": "models/04_Base.joblib",
+    "model_sha256": "0c56eb54b1cc9b424ab62d0dc7b28b9eb61e89f6c8936a90d4bc0e3962bb7ebe",
+    "positive_class": 1,
+    "numeric": [
+      "Administrative",
+      "Administrative_Duration",
+      "Informational",
+      "Informational_Duration",
+      "ProductRelated",
+      "ProductRelated_Duration",
+      "BounceRates",
+      "ExitRates",
+      "PageValues",
+      "SpecialDay"
+    ],
+    "categories": {
+      "Month": [
+        "Aug",
+        "Dec",
+        "Feb",
+        "Jul",
+        "June",
+        "Mar",
+        "May",
+        "Nov",
+        "Oct",
+        "Sep"
+      ],
+      "OperatingSystems": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "Browser": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "Region": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "TrafficType": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        18,
+        19,
+        20
+      ],
+      "VisitorType": [
+        "New_Visitor",
+        "Other",
+        "Returning_Visitor"
+      ],
+      "Weekend": [
+        false,
+        true
+      ]
+    },
+    "ranges": {
+      "Administrative": [
+        0.0,
+        27.0
+      ],
+      "Administrative_Duration": [
+        0.0,
+        3398.75
+      ],
+      "Informational": [
+        0.0,
+        24.0
+      ],
+      "Informational_Duration": [
+        0.0,
+        2549.375
+      ],
+      "ProductRelated": [
+        0.0,
+        705.0
+      ],
+      "ProductRelated_Duration": [
+        0.0,
+        63973.52223
+      ],
+      "BounceRates": [
+        0.0,
+        0.2
+      ],
+      "ExitRates": [
+        0.0,
+        0.2
+      ],
+      "PageValues": [
+        0.0,
+        361.7637419
+      ],
+      "SpecialDay": [
+        0.0,
+        1.0
+      ]
+    },
+    "preprocessing": "ColumnTransformer(transformers=[('numeric', StandardScaler(),\n                                 ['Administrative', 'Administrative_Duration',\n                                  'Informational', 'Informational_Duration',\n                                  'ProductRelated', 'ProductRelated_Duration',\n                                  'BounceRates', 'ExitRates', 'PageValues',\n                                  'SpecialDay']),\n                                ('category',\n                                 OneHotEncoder(handle_unknown='ignore',\n                                               sparse_output=False),\n                                 ['Month', 'OperatingSystems', 'Browser',\n                                  'Region', 'TrafficType', 'VisitorType',\n                                  'Weekend'])])",
+    "probability_type": "raw",
+    "default_threshold": 0.5,
+    "F1_threshold": 0.35,
+    "F2_threshold": 0.13,
+    "evaluation_metrics": {
+      "CV_AP": 0.7438286834779719,
+      "CV_AP_SD": 0.014260990244726377
+    },
+    "known_limitations": "Research Benchmark: PageValues prediction-time availability unverified. Not validated for live use; purchase propensity is not intervention effect.",
+    "role": "Research Benchmark",
+    "calibrators": {
+      "platt": {
+        "model_sha256": "0c56eb54b1cc9b424ab62d0dc7b28b9eb61e89f6c8936a90d4bc0e3962bb7ebe",
+        "kind": "platt",
+        "fit_source": "results/05_oof_predictions.csv",
+        "source_sha256": "302279abc2666e19b06842bbda9c4ed6459f45c3ccfcf56a453f64b7decead2c",
+        "scheme": "Base",
+        "n": 9864,
+        "positive_class": 1,
+        "format_version": "09.1",
+        "version": "09-f8ada6ba7d9b",
+        "file": "base_platt.json",
+        "sha256": "f8ada6ba7d9b0f8bc36249913a15dab4fa3a406a0caab5ab15955b844aefbb49"
+      },
+      "isotonic": {
+        "model_sha256": "0c56eb54b1cc9b424ab62d0dc7b28b9eb61e89f6c8936a90d4bc0e3962bb7ebe",
+        "kind": "isotonic",
+        "fit_source": "results/05_oof_predictions.csv",
+        "source_sha256": "302279abc2666e19b06842bbda9c4ed6459f45c3ccfcf56a453f64b7decead2c",
+        "scheme": "Base",
+        "n": 9864,
+        "positive_class": 1,
+        "format_version": "09.1",
+        "version": "09-678d1d4ad7eb",
+        "file": "base_isotonic.json",
+        "sha256": "678d1d4ad7ebb2b7f5f5dd6874c8ca82520065cf73aaed47448d781db2f3bd15"
+      }
+    },
+    "oof_grid": [
+      [
+        7038,
+        0
+      ],
+      [
+        4663,
+        3
+      ],
+      [
+        3512,
+        29
+      ],
+      [
+        2841,
+        66
+      ],
+      [
+        2481,
+        94
+      ],
+      [
+        2184,
+        112
+      ],
+      [
+        1965,
+        134
+      ],
+      [
+        1764,
+        157
+      ],
+      [
+        1607,
+        170
+      ],
+      [
+        1475,
+        184
+      ],
+      [
+        1373,
+        197
+      ],
+      [
+        1289,
+        207
+      ],
+      [
+        1218,
+        218
+      ],
+      [
+        1165,
+        228
+      ],
+      [
+        1127,
+        242
+      ],
+      [
+        1095,
+        248
+      ],
+      [
+        1042,
+        255
+      ],
+      [
+        1003,
+        266
+      ],
+      [
+        968,
+        275
+      ],
+      [
+        944,
+        283
+      ],
+      [
+        904,
+        296
+      ],
+      [
+        882,
+        305
+      ],
+      [
+        856,
+        316
+      ],
+      [
+        835,
+        326
+      ],
+      [
+        807,
+        334
+      ],
+      [
+        777,
+        345
+      ],
+      [
+        748,
+        355
+      ],
+      [
+        721,
+        360
+      ],
+      [
+        706,
+        368
+      ],
+      [
+        679,
+        376
+      ],
+      [
+        658,
+        390
+      ],
+      [
+        643,
+        396
+      ],
+      [
+        622,
+        402
+      ],
+      [
+        596,
+        411
+      ],
+      [
+        581,
+        418
+      ],
+      [
+        568,
+        430
+      ],
+      [
+        554,
+        442
+      ],
+      [
+        538,
+        449
+      ],
+      [
+        520,
+        460
+      ],
+      [
+        505,
+        476
+      ],
+      [
+        491,
+        489
+      ],
+      [
+        473,
+        496
+      ],
+      [
+        461,
+        511
+      ],
+      [
+        450,
+        523
+      ],
+      [
+        428,
+        538
+      ],
+      [
+        417,
+        553
+      ],
+      [
+        405,
+        570
+      ],
+      [
+        385,
+        579
+      ],
+      [
+        375,
+        593
+      ],
+      [
+        363,
+        608
+      ],
+      [
+        349,
+        619
+      ],
+      [
+        332,
+        637
+      ],
+      [
+        316,
+        653
+      ],
+      [
+        299,
+        668
+      ],
+      [
+        287,
+        690
+      ],
+      [
+        272,
+        701
+      ],
+      [
+        261,
+        715
+      ],
+      [
+        247,
+        731
+      ],
+      [
+        229,
+        746
+      ],
+      [
+        218,
+        766
+      ],
+      [
+        212,
+        781
+      ],
+      [
+        195,
+        794
+      ],
+      [
+        181,
+        806
+      ],
+      [
+        171,
+        829
+      ],
+      [
+        161,
+        846
+      ],
+      [
+        154,
+        861
+      ],
+      [
+        145,
+        879
+      ],
+      [
+        135,
+        896
+      ],
+      [
+        130,
+        924
+      ],
+      [
+        122,
+        944
+      ],
+      [
+        114,
+        955
+      ],
+      [
+        104,
+        965
+      ],
+      [
+        95,
+        974
+      ],
+      [
+        86,
+        998
+      ],
+      [
+        78,
+        1015
+      ],
+      [
+        69,
+        1028
+      ],
+      [
+        64,
+        1038
+      ],
+      [
+        51,
+        1060
+      ],
+      [
+        49,
+        1077
+      ],
+      [
+        44,
+        1097
+      ],
+      [
+        37,
+        1110
+      ],
+      [
+        33,
+        1128
+      ],
+      [
+        30,
+        1153
+      ],
+      [
+        26,
+        1179
+      ],
+      [
+        24,
+        1199
+      ],
+      [
+        20,
+        1224
+      ],
+      [
+        17,
+        1253
+      ],
+      [
+        14,
+        1277
+      ],
+      [
+        13,
+        1307
+      ],
+      [
+        11,
+        1336
+      ],
+      [
+        6,
+        1372
+      ],
+      [
+        5,
+        1402
+      ],
+      [
+        4,
+        1443
+      ],
+      [
+        3,
+        1470
+      ],
+      [
+        3,
+        1499
+      ],
+      [
+        2,
+        1518
+      ],
+      [
+        0,
+        1525
+      ],
+      [
+        0,
+        1526
+      ],
+      [
+        0,
+        1526
+      ]
+    ]
+  },
+  "engineered": {
+    "model_id": "engineered",
+    "scheme": "Engineered",
+    "model_name": "Gradient Boosting",
+    "model_version": "04-aade59460c83",
+    "feature_schema": [
+      "Administrative",
+      "Administrative_Duration",
+      "Informational",
+      "Informational_Duration",
+      "ProductRelated",
+      "ProductRelated_Duration",
+      "BounceRates",
+      "ExitRates",
+      "PageValues",
+      "SpecialDay",
+      "Month",
+      "OperatingSystems",
+      "Browser",
+      "Region",
+      "TrafficType",
+      "VisitorType",
+      "Weekend",
+      "ProductRelatedPageShare",
+      "ProductRelatedDurationShare",
+      "AverageProductPageDuration"
+    ],
+    "feature_count": 20,
+    "model_path": "models/04_Engineered.joblib",
+    "model_sha256": "aade59460c839e00b53307c3eff9901782b3ddc6090d34f3fcc866877d937864",
+    "positive_class": 1,
+    "numeric": [
+      "Administrative",
+      "Administrative_Duration",
+      "Informational",
+      "Informational_Duration",
+      "ProductRelated",
+      "ProductRelated_Duration",
+      "BounceRates",
+      "ExitRates",
+      "PageValues",
+      "SpecialDay",
+      "ProductRelatedPageShare",
+      "ProductRelatedDurationShare",
+      "AverageProductPageDuration"
+    ],
+    "categories": {
+      "Month": [
+        "Aug",
+        "Dec",
+        "Feb",
+        "Jul",
+        "June",
+        "Mar",
+        "May",
+        "Nov",
+        "Oct",
+        "Sep"
+      ],
+      "OperatingSystems": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "Browser": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "Region": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "TrafficType": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        18,
+        19,
+        20
+      ],
+      "VisitorType": [
+        "New_Visitor",
+        "Other",
+        "Returning_Visitor"
+      ],
+      "Weekend": [
+        false,
+        true
+      ]
+    },
+    "ranges": {
+      "Administrative": [
+        0.0,
+        27.0
+      ],
+      "Administrative_Duration": [
+        0.0,
+        3398.75
+      ],
+      "Informational": [
+        0.0,
+        24.0
+      ],
+      "Informational_Duration": [
+        0.0,
+        2549.375
+      ],
+      "ProductRelated": [
+        0.0,
+        705.0
+      ],
+      "ProductRelated_Duration": [
+        0.0,
+        63973.52223
+      ],
+      "BounceRates": [
+        0.0,
+        0.2
+      ],
+      "ExitRates": [
+        0.0,
+        0.2
+      ],
+      "PageValues": [
+        0.0,
+        361.7637419
+      ],
+      "SpecialDay": [
+        0.0,
+        1.0
+      ],
+      "ProductRelatedPageShare": [
+        0.0,
+        1.0
+      ],
+      "ProductRelatedDurationShare": [
+        0.0,
+        1.0
+      ],
+      "AverageProductPageDuration": [
+        0.0,
+        1411.0
+      ]
+    },
+    "preprocessing": "ColumnTransformer(transformers=[('numeric', StandardScaler(),\n                                 ['Administrative', 'Administrative_Duration',\n                                  'Informational', 'Informational_Duration',\n                                  'ProductRelated', 'ProductRelated_Duration',\n                                  'BounceRates', 'ExitRates', 'PageValues',\n                                  'SpecialDay', 'ProductRelatedPageShare',\n                                  'ProductRelatedDurationShare',\n                                  'AverageProductPageDuration']),\n                                ('category',\n                                 OneHotEncoder(handle_unknown='ignore',\n                                               sparse_output=False),\n                                 ['Month', 'OperatingSystems', 'Browser',\n                                  'Region', 'TrafficType', 'VisitorType',\n                                  'Weekend'])])",
+    "probability_type": "raw",
+    "default_threshold": 0.5,
+    "F1_threshold": 0.35,
+    "F2_threshold": 0.14,
+    "evaluation_metrics": {
+      "CV_AP": 0.7450490475926965,
+      "CV_AP_SD": 0.01701927220364301
+    },
+    "known_limitations": "Research Benchmark: PageValues prediction-time availability unverified. Not validated for live use; purchase propensity is not intervention effect.",
+    "role": "Research Benchmark",
+    "calibrators": {
+      "platt": {
+        "model_sha256": "aade59460c839e00b53307c3eff9901782b3ddc6090d34f3fcc866877d937864",
+        "kind": "platt",
+        "fit_source": "results/05_oof_predictions.csv",
+        "source_sha256": "302279abc2666e19b06842bbda9c4ed6459f45c3ccfcf56a453f64b7decead2c",
+        "scheme": "Engineered",
+        "n": 9864,
+        "positive_class": 1,
+        "format_version": "09.1",
+        "version": "09-fc6e3c786c70",
+        "file": "engineered_platt.json",
+        "sha256": "fc6e3c786c70d8c9584cc1786978e07b838e742c216f069c4187b9be02e0d0c1"
+      },
+      "isotonic": {
+        "model_sha256": "aade59460c839e00b53307c3eff9901782b3ddc6090d34f3fcc866877d937864",
+        "kind": "isotonic",
+        "fit_source": "results/05_oof_predictions.csv",
+        "source_sha256": "302279abc2666e19b06842bbda9c4ed6459f45c3ccfcf56a453f64b7decead2c",
+        "scheme": "Engineered",
+        "n": 9864,
+        "positive_class": 1,
+        "format_version": "09.1",
+        "version": "09-196e0e5c4af6",
+        "file": "engineered_isotonic.json",
+        "sha256": "196e0e5c4af62b5a7a1d807fb51ea843d2636b0e8ba157505a5f5ffa1a456d74"
+      }
+    },
+    "oof_grid": [
+      [
+        6856,
+        0
+      ],
+      [
+        4513,
+        7
+      ],
+      [
+        3517,
+        26
+      ],
+      [
+        2809,
+        63
+      ],
+      [
+        2435,
+        91
+      ],
+      [
+        2169,
+        114
+      ],
+      [
+        1950,
+        133
+      ],
+      [
+        1774,
+        149
+      ],
+      [
+        1608,
+        162
+      ],
+      [
+        1494,
+        179
+      ],
+      [
+        1401,
+        194
+      ],
+      [
+        1316,
+        206
+      ],
+      [
+        1254,
+        213
+      ],
+      [
+        1199,
+        221
+      ],
+      [
+        1155,
+        236
+      ],
+      [
+        1115,
+        247
+      ],
+      [
+        1068,
+        256
+      ],
+      [
+        1033,
+        266
+      ],
+      [
+        992,
+        274
+      ],
+      [
+        950,
+        283
+      ],
+      [
+        918,
+        292
+      ],
+      [
+        887,
+        302
+      ],
+      [
+        864,
+        317
+      ],
+      [
+        844,
+        326
+      ],
+      [
+        806,
+        333
+      ],
+      [
+        775,
+        344
+      ],
+      [
+        753,
+        353
+      ],
+      [
+        735,
+        366
+      ],
+      [
+        714,
+        373
+      ],
+      [
+        692,
+        377
+      ],
+      [
+        668,
+        386
+      ],
+      [
+        653,
+        393
+      ],
+      [
+        633,
+        402
+      ],
+      [
+        613,
+        410
+      ],
+      [
+        597,
+        417
+      ],
+      [
+        572,
+        433
+      ],
+      [
+        551,
+        444
+      ],
+      [
+        534,
+        455
+      ],
+      [
+        517,
+        467
+      ],
+      [
+        508,
+        478
+      ],
+      [
+        499,
+        488
+      ],
+      [
+        485,
+        497
+      ],
+      [
+        472,
+        517
+      ],
+      [
+        459,
+        526
+      ],
+      [
+        443,
+        537
+      ],
+      [
+        428,
+        549
+      ],
+      [
+        416,
+        558
+      ],
+      [
+        399,
+        572
+      ],
+      [
+        383,
+        591
+      ],
+      [
+        366,
+        609
+      ],
+      [
+        354,
+        622
+      ],
+      [
+        333,
+        640
+      ],
+      [
+        319,
+        653
+      ],
+      [
+        304,
+        672
+      ],
+      [
+        290,
+        688
+      ],
+      [
+        280,
+        700
+      ],
+      [
+        264,
+        717
+      ],
+      [
+        250,
+        732
+      ],
+      [
+        236,
+        749
+      ],
+      [
+        216,
+        769
+      ],
+      [
+        204,
+        783
+      ],
+      [
+        195,
+        804
+      ],
+      [
+        181,
+        832
+      ],
+      [
+        168,
+        843
+      ],
+      [
+        153,
+        857
+      ],
+      [
+        140,
+        874
+      ],
+      [
+        133,
+        887
+      ],
+      [
+        124,
+        902
+      ],
+      [
+        120,
+        913
+      ],
+      [
+        113,
+        933
+      ],
+      [
+        104,
+        949
+      ],
+      [
+        98,
+        964
+      ],
+      [
+        90,
+        985
+      ],
+      [
+        81,
+        1002
+      ],
+      [
+        73,
+        1016
+      ],
+      [
+        65,
+        1033
+      ],
+      [
+        62,
+        1044
+      ],
+      [
+        53,
+        1062
+      ],
+      [
+        48,
+        1080
+      ],
+      [
+        41,
+        1089
+      ],
+      [
+        39,
+        1111
+      ],
+      [
+        34,
+        1129
+      ],
+      [
+        30,
+        1155
+      ],
+      [
+        26,
+        1175
+      ],
+      [
+        21,
+        1198
+      ],
+      [
+        19,
+        1227
+      ],
+      [
+        16,
+        1253
+      ],
+      [
+        14,
+        1281
+      ],
+      [
+        13,
+        1305
+      ],
+      [
+        11,
+        1331
+      ],
+      [
+        9,
+        1366
+      ],
+      [
+        6,
+        1394
+      ],
+      [
+        3,
+        1430
+      ],
+      [
+        3,
+        1466
+      ],
+      [
+        1,
+        1496
+      ],
+      [
+        1,
+        1515
+      ],
+      [
+        0,
+        1525
+      ],
+      [
+        0,
+        1526
+      ],
+      [
+        0,
+        1526
+      ]
+    ]
+  },
+  "base_no_pv": {
+    "model_id": "base_no_pv",
+    "scheme": "Base without PageValues",
+    "model_name": "Gradient Boosting",
+    "model_version": "04-9a3ad2600b78",
+    "feature_schema": [
+      "Administrative",
+      "Administrative_Duration",
+      "Informational",
+      "Informational_Duration",
+      "ProductRelated",
+      "ProductRelated_Duration",
+      "BounceRates",
+      "ExitRates",
+      "SpecialDay",
+      "Month",
+      "OperatingSystems",
+      "Browser",
+      "Region",
+      "TrafficType",
+      "VisitorType",
+      "Weekend"
+    ],
+    "feature_count": 16,
+    "model_path": "models/04_Base_without_PageValues.joblib",
+    "model_sha256": "9a3ad2600b7817d5e206bf56ab1814cb16239e4f27540815b05d1513386b41dd",
+    "positive_class": 1,
+    "numeric": [
+      "Administrative",
+      "Administrative_Duration",
+      "Informational",
+      "Informational_Duration",
+      "ProductRelated",
+      "ProductRelated_Duration",
+      "BounceRates",
+      "ExitRates",
+      "SpecialDay"
+    ],
+    "categories": {
+      "Month": [
+        "Aug",
+        "Dec",
+        "Feb",
+        "Jul",
+        "June",
+        "Mar",
+        "May",
+        "Nov",
+        "Oct",
+        "Sep"
+      ],
+      "OperatingSystems": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "Browser": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "Region": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "TrafficType": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        18,
+        19,
+        20
+      ],
+      "VisitorType": [
+        "New_Visitor",
+        "Other",
+        "Returning_Visitor"
+      ],
+      "Weekend": [
+        false,
+        true
+      ]
+    },
+    "ranges": {
+      "Administrative": [
+        0.0,
+        27.0
+      ],
+      "Administrative_Duration": [
+        0.0,
+        3398.75
+      ],
+      "Informational": [
+        0.0,
+        24.0
+      ],
+      "Informational_Duration": [
+        0.0,
+        2549.375
+      ],
+      "ProductRelated": [
+        0.0,
+        705.0
+      ],
+      "ProductRelated_Duration": [
+        0.0,
+        63973.52223
+      ],
+      "BounceRates": [
+        0.0,
+        0.2
+      ],
+      "ExitRates": [
+        0.0,
+        0.2
+      ],
+      "SpecialDay": [
+        0.0,
+        1.0
+      ]
+    },
+    "preprocessing": "ColumnTransformer(transformers=[('numeric', StandardScaler(),\n                                 ['Administrative', 'Administrative_Duration',\n                                  'Informational', 'Informational_Duration',\n                                  'ProductRelated', 'ProductRelated_Duration',\n                                  'BounceRates', 'ExitRates', 'SpecialDay']),\n                                ('category',\n                                 OneHotEncoder(handle_unknown='ignore',\n                                               sparse_output=False),\n                                 ['Month', 'OperatingSystems', 'Browser',\n                                  'Region', 'TrafficType', 'VisitorType',\n                                  'Weekend'])])",
+    "probability_type": "raw",
+    "default_threshold": 0.5,
+    "F1_threshold": 0.2,
+    "F2_threshold": 0.09,
+    "evaluation_metrics": {
+      "CV_AP": 0.36138975884015206,
+      "CV_AP_SD": 0.03127725959273846
+    },
+    "known_limitations": "Offline demo: session feature timing unverified even without PageValues. Not validated for live use; purchase propensity is not intervention effect.",
+    "role": "Offline demo",
+    "calibrators": {
+      "platt": {
+        "model_sha256": "9a3ad2600b7817d5e206bf56ab1814cb16239e4f27540815b05d1513386b41dd",
+        "kind": "platt",
+        "fit_source": "results/05_oof_predictions.csv",
+        "source_sha256": "302279abc2666e19b06842bbda9c4ed6459f45c3ccfcf56a453f64b7decead2c",
+        "scheme": "Base without PageValues",
+        "n": 9864,
+        "positive_class": 1,
+        "format_version": "09.1",
+        "version": "09-77df8ad5bc31",
+        "file": "base_no_pv_platt.json",
+        "sha256": "77df8ad5bc31e94c280d3e9597db7e384feba3cc0f7e197d2d8e8152f2efc630"
+      },
+      "isotonic": {
+        "model_sha256": "9a3ad2600b7817d5e206bf56ab1814cb16239e4f27540815b05d1513386b41dd",
+        "kind": "isotonic",
+        "fit_source": "results/05_oof_predictions.csv",
+        "source_sha256": "302279abc2666e19b06842bbda9c4ed6459f45c3ccfcf56a453f64b7decead2c",
+        "scheme": "Base without PageValues",
+        "n": 9864,
+        "positive_class": 1,
+        "format_version": "09.1",
+        "version": "09-71572b265971",
+        "file": "base_no_pv_isotonic.json",
+        "sha256": "71572b2659713b01b57b2dfafae2b7a8d7d4c4e72f28c97094198c233f7a9bf6"
+      }
+    },
+    "oof_grid": [
+      [
+        8211,
+        0
+      ],
+      [
+        7267,
+        3
+      ],
+      [
+        6729,
+        13
+      ],
+      [
+        6263,
+        25
+      ],
+      [
+        5845,
+        38
+      ],
+      [
+        5483,
+        69
+      ],
+      [
+        5122,
+        89
+      ],
+      [
+        4822,
+        112
+      ],
+      [
+        4504,
+        126
+      ],
+      [
+        4244,
+        161
+      ],
+      [
+        3963,
+        208
+      ],
+      [
+        3715,
+        249
+      ],
+      [
+        3453,
+        290
+      ],
+      [
+        3203,
+        334
+      ],
+      [
+        2960,
+        378
+      ],
+      [
+        2747,
+        414
+      ],
+      [
+        2530,
+        456
+      ],
+      [
+        2310,
+        506
+      ],
+      [
+        2138,
+        549
+      ],
+      [
+        1963,
+        587
+      ],
+      [
+        1790,
+        637
+      ],
+      [
+        1646,
+        685
+      ],
+      [
+        1520,
+        730
+      ],
+      [
+        1418,
+        780
+      ],
+      [
+        1291,
+        818
+      ],
+      [
+        1192,
+        851
+      ],
+      [
+        1086,
+        890
+      ],
+      [
+        1008,
+        924
+      ],
+      [
+        926,
+        960
+      ],
+      [
+        855,
+        988
+      ],
+      [
+        780,
+        1012
+      ],
+      [
+        705,
+        1039
+      ],
+      [
+        645,
+        1064
+      ],
+      [
+        590,
+        1089
+      ],
+      [
+        541,
+        1112
+      ],
+      [
+        481,
+        1144
+      ],
+      [
+        432,
+        1166
+      ],
+      [
+        391,
+        1188
+      ],
+      [
+        356,
+        1219
+      ],
+      [
+        320,
+        1244
+      ],
+      [
+        288,
+        1263
+      ],
+      [
+        257,
+        1278
+      ],
+      [
+        233,
+        1305
+      ],
+      [
+        212,
+        1330
+      ],
+      [
+        185,
+        1351
+      ],
+      [
+        160,
+        1377
+      ],
+      [
+        141,
+        1390
+      ],
+      [
+        125,
+        1408
+      ],
+      [
+        111,
+        1419
+      ],
+      [
+        101,
+        1431
+      ],
+      [
+        90,
+        1444
+      ],
+      [
+        78,
+        1452
+      ],
+      [
+        70,
+        1466
+      ],
+      [
+        64,
+        1474
+      ],
+      [
+        52,
+        1478
+      ],
+      [
+        45,
+        1487
+      ],
+      [
+        37,
+        1492
+      ],
+      [
+        34,
+        1496
+      ],
+      [
+        32,
+        1498
+      ],
+      [
+        31,
+        1502
+      ],
+      [
+        29,
+        1503
+      ],
+      [
+        19,
+        1503
+      ],
+      [
+        14,
+        1504
+      ],
+      [
+        13,
+        1510
+      ],
+      [
+        10,
+        1510
+      ],
+      [
+        7,
+        1512
+      ],
+      [
+        7,
+        1515
+      ],
+      [
+        5,
+        1518
+      ],
+      [
+        4,
+        1519
+      ],
+      [
+        4,
+        1520
+      ],
+      [
+        3,
+        1521
+      ],
+      [
+        3,
+        1522
+      ],
+      [
+        3,
+        1522
+      ],
+      [
+        3,
+        1524
+      ],
+      [
+        3,
+        1524
+      ],
+      [
+        2,
+        1524
+      ],
+      [
+        0,
+        1525
+      ],
+      [
+        0,
+        1525
+      ],
+      [
+        0,
+        1525
+      ],
+      [
+        0,
+        1525
+      ],
+      [
+        0,
+        1525
+      ],
+      [
+        0,
+        1526
+      ],
+      [
+        0,
+        1526
+      ],
+      [
+        0,
+        1526
+      ],
+      [
+        0,
+        1526
+      ],
+      [
+        0,
+        1526
+      ],
+      [
+        0,
+        1526
+      ],
+      [
+        0,
+        1526
+      ],
+      [
+        0,
+        1526
+      ],
+      [
+        0,
+        1526
+      ],
+      [
+        0,
+        1526
+      ],
+      [
+        0,
+        1526
+      ],
+      [
+        0,
+        1526
+      ],
+      [
+        0,
+        1526
+      ],
+      [
+        0,
+        1526
+      ],
+      [
+        0,
+        1526
+      ],
+      [
+        0,
+        1526
+      ],
+      [
+        0,
+        1526
+      ],
+      [
+        0,
+        1526
+      ]
+    ]
+  },
+  "engineered_no_pv": {
+    "model_id": "engineered_no_pv",
+    "scheme": "Engineered without PageValues",
+    "model_name": "Random Forest",
+    "model_version": "04-6c536341e641",
+    "feature_schema": [
+      "Administrative",
+      "Administrative_Duration",
+      "Informational",
+      "Informational_Duration",
+      "ProductRelated",
+      "ProductRelated_Duration",
+      "BounceRates",
+      "ExitRates",
+      "SpecialDay",
+      "Month",
+      "OperatingSystems",
+      "Browser",
+      "Region",
+      "TrafficType",
+      "VisitorType",
+      "Weekend",
+      "ProductRelatedPageShare",
+      "ProductRelatedDurationShare",
+      "AverageProductPageDuration"
+    ],
+    "feature_count": 19,
+    "model_path": "models/04_Engineered_without_PageValues.joblib",
+    "model_sha256": "6c536341e64165d1aba64c995f284756e26904fe995e80d4291d020a3b9ad032",
+    "positive_class": 1,
+    "numeric": [
+      "Administrative",
+      "Administrative_Duration",
+      "Informational",
+      "Informational_Duration",
+      "ProductRelated",
+      "ProductRelated_Duration",
+      "BounceRates",
+      "ExitRates",
+      "SpecialDay",
+      "ProductRelatedPageShare",
+      "ProductRelatedDurationShare",
+      "AverageProductPageDuration"
+    ],
+    "categories": {
+      "Month": [
+        "Aug",
+        "Dec",
+        "Feb",
+        "Jul",
+        "June",
+        "Mar",
+        "May",
+        "Nov",
+        "Oct",
+        "Sep"
+      ],
+      "OperatingSystems": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "Browser": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "Region": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "TrafficType": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        18,
+        19,
+        20
+      ],
+      "VisitorType": [
+        "New_Visitor",
+        "Other",
+        "Returning_Visitor"
+      ],
+      "Weekend": [
+        false,
+        true
+      ]
+    },
+    "ranges": {
+      "Administrative": [
+        0.0,
+        27.0
+      ],
+      "Administrative_Duration": [
+        0.0,
+        3398.75
+      ],
+      "Informational": [
+        0.0,
+        24.0
+      ],
+      "Informational_Duration": [
+        0.0,
+        2549.375
+      ],
+      "ProductRelated": [
+        0.0,
+        705.0
+      ],
+      "ProductRelated_Duration": [
+        0.0,
+        63973.52223
+      ],
+      "BounceRates": [
+        0.0,
+        0.2
+      ],
+      "ExitRates": [
+        0.0,
+        0.2
+      ],
+      "SpecialDay": [
+        0.0,
+        1.0
+      ],
+      "ProductRelatedPageShare": [
+        0.0,
+        1.0
+      ],
+      "ProductRelatedDurationShare": [
+        0.0,
+        1.0
+      ],
+      "AverageProductPageDuration": [
+        0.0,
+        1411.0
+      ]
+    },
+    "preprocessing": "ColumnTransformer(transformers=[('numeric', StandardScaler(),\n                                 ['Administrative', 'Administrative_Duration',\n                                  'Informational', 'Informational_Duration',\n                                  'ProductRelated', 'ProductRelated_Duration',\n                                  'BounceRates', 'ExitRates', 'SpecialDay',\n                                  'ProductRelatedPageShare',\n                                  'ProductRelatedDurationShare',\n                                  'AverageProductPageDuration']),\n                                ('category',\n                                 OneHotEncoder(handle_unknown='ignore',\n                                               sparse_output=False),\n                                 ['Month', 'OperatingSystems', 'Browser',\n                                  'Region', 'TrafficType', 'VisitorType',\n                                  'Weekend'])])",
+    "probability_type": "raw",
+    "default_threshold": 0.5,
+    "F1_threshold": 0.23,
+    "F2_threshold": 0.1,
+    "evaluation_metrics": {
+      "CV_AP": 0.3677583843730444,
+      "CV_AP_SD": 0.025134249880297974
+    },
+    "known_limitations": "Offline demo: session feature timing unverified even without PageValues. Not validated for live use; purchase propensity is not intervention effect.",
+    "role": "Offline demo",
+    "calibrators": {
+      "platt": {
+        "model_sha256": "6c536341e64165d1aba64c995f284756e26904fe995e80d4291d020a3b9ad032",
+        "kind": "platt",
+        "fit_source": "results/05_oof_predictions.csv",
+        "source_sha256": "302279abc2666e19b06842bbda9c4ed6459f45c3ccfcf56a453f64b7decead2c",
+        "scheme": "Engineered without PageValues",
+        "n": 9864,
+        "positive_class": 1,
+        "format_version": "09.1",
+        "version": "09-4ee5ddfe717f",
+        "file": "engineered_no_pv_platt.json",
+        "sha256": "4ee5ddfe717f5123ef498099a8d64d7447dbdc7dfabb1efd611439a72e4bb238"
+      },
+      "isotonic": {
+        "model_sha256": "6c536341e64165d1aba64c995f284756e26904fe995e80d4291d020a3b9ad032",
+        "kind": "isotonic",
+        "fit_source": "results/05_oof_predictions.csv",
+        "source_sha256": "302279abc2666e19b06842bbda9c4ed6459f45c3ccfcf56a453f64b7decead2c",
+        "scheme": "Engineered without PageValues",
+        "n": 9864,
+        "positive_class": 1,
+        "format_version": "09.1",
+        "version": "09-690e2e58dcc3",
+        "file": "engineered_no_pv_isotonic.json",
+        "sha256": "690e2e58dcc3187e08cb25fcd19a55e3ba390f93c03102c3c27586e5a2d44be5"
+      }
+    },
+    "oof_grid": [
+      [
+        6824,
+        12
+      ],
+      [
+        6437,
+        19
+      ],
+      [
+        6157,
+        32
+      ],
+      [
+        5874,
+        47
+      ],
+      [
+        5605,
+        62
+      ],
+      [
+        5356,
+        78
+      ],
+      [
+        5099,
+        97
+      ],
+      [
+        4882,
+        126
+      ],
+      [
+        4658,
+        148
+      ],
+      [
+        4398,
+        180
+      ],
+      [
+        4181,
+        213
+      ],
+      [
+        3940,
+        247
+      ],
+      [
+        3703,
+        282
+      ],
+      [
+        3480,
+        328
+      ],
+      [
+        3252,
+        365
+      ],
+      [
+        3031,
+        401
+      ],
+      [
+        2818,
+        447
+      ],
+      [
+        2614,
+        487
+      ],
+      [
+        2431,
+        524
+      ],
+      [
+        2252,
+        565
+      ],
+      [
+        2075,
+        611
+      ],
+      [
+        1928,
+        645
+      ],
+      [
+        1759,
+        682
+      ],
+      [
+        1639,
+        731
+      ],
+      [
+        1502,
+        783
+      ],
+      [
+        1383,
+        810
+      ],
+      [
+        1249,
+        840
+      ],
+      [
+        1125,
+        876
+      ],
+      [
+        1009,
+        907
+      ],
+      [
+        916,
+        947
+      ],
+      [
+        832,
+        985
+      ],
+      [
+        755,
+        1002
+      ],
+      [
+        688,
+        1028
+      ],
+      [
+        615,
+        1060
+      ],
+      [
+        551,
+        1092
+      ],
+      [
+        502,
+        1114
+      ],
+      [
+        451,
+        1139
+      ],
+      [
+        406,
+        1166
+      ],
+      [
+        368,
+        1195
+      ],
+      [
+        329,
+        1213
+      ],
+      [
+        298,
+        1238
+      ],
+      [
+        265,
+        1257
+      ],
+      [
+        240,
+        1276
+      ],
+      [
+        216,
+        1291
+      ],
+      [
+        195,
+        1310
+      ],
+      [
+        174,
+        1336
+      ],
+      [
+        145,
+        1348
+      ],
+      [
+        126,
+        1365
+      ],
+      [
+        108,
+        1389
+      ],
+      [
+        93,
+        1405
+      ],
+      [
+        80,
+        1416
+      ],
+      [
+        69,
+        1426
+      ],
+      [
+        58,
+        1436
+      ],
+      [
+        53,
+        1442
+      ],
+      [
+        46,
+        1451
+      ],
+      [
+        41,
+        1457
+      ],
+      [
+        30,
+        1472
+      ],
+      [
+        25,
+        1478
+      ],
+      [
+        24,
+        1483
+      ],
+      [
+        21,
+        1486
+      ],
+      [
+        19,
+        1498
+      ],
+      [
+        15,
+        1503
+      ],
+      [
+        14,
+        1506
+      ],
+      [
+        10,
+        1510
+      ],
+      [
+        8,
+        1510
+      ],
+      [
+        5,
+        1513
+      ],
+      [
+        5,
+        1514
+      ],
+      [
+        3,
+        1515
+      ],
+      [
+        3,
+        1518
+      ],
+      [
+        2,
+        1519
+      ],
+      [
+        2,
+        1521
+      ],
+      [
+        2,
+        1524
+      ],
+      [
+        0,
+        1524
+      ],
+      [
+        0,
+        1524
+      ],
+      [
+        0,
+        1524
+      ],
+      [
+        0,
+        1524
+      ],
+      [
+        0,
+        1524
+      ],
+      [
+        0,
+        1524
+      ],
+      [
+        0,
+        1525
+      ],
+      [
+        0,
+        1526
+      ],
+      [
+        0,
+        1526
+      ],
+      [
+        0,
+        1526
+      ],
+      [
+        0,
+        1526
+      ],
+      [
+        0,
+        1526
+      ],
+      [
+        0,
+        1526
+      ],
+      [
+        0,
+        1526
+      ],
+      [
+        0,
+        1526
+      ],
+      [
+        0,
+        1526
+      ],
+      [
+        0,
+        1526
+      ],
+      [
+        0,
+        1526
+      ],
+      [
+        0,
+        1526
+      ],
+      [
+        0,
+        1526
+      ],
+      [
+        0,
+        1526
+      ],
+      [
+        0,
+        1526
+      ],
+      [
+        0,
+        1526
+      ],
+      [
+        0,
+        1526
+      ],
+      [
+        0,
+        1526
+      ],
+      [
+        0,
+        1526
+      ],
+      [
+        0,
+        1526
+      ]
+    ]
+  }
+}

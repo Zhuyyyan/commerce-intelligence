@@ -1,0 +1,16 @@
+[server]
+headless = true
+fileWatcherType = "none"
+maxUploadSize = 12
+[browser]
+gatherUsageStats = false
+[theme]
+base = "light"
+primaryColor = "#1D509C"
+backgroundColor = "#F5F7FB"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#172B48"
+font = "sans serif"
+[client]
+showErrorDetails = "none"
+toolbarMode = "minimal"

@@ -1,0 +1,14 @@
+{
+  "model_sha256": "aade59460c839e00b53307c3eff9901782b3ddc6090d34f3fcc866877d937864",
+  "kind": "platt",
+  "fit_source": "results/05_oof_predictions.csv",
+  "source_sha256": "302279abc2666e19b06842bbda9c4ed6459f45c3ccfcf56a453f64b7decead2c",
+  "scheme": "Engineered",
+  "n": 9864,
+  "positive_class": 1,
+  "format_version": "09.1",
+  "parameters": [
+    0.02482504580069376,
+    1.025556128675483
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "design": "63c6391c29f43100ada2e2d95e55ff468f0392a2a42eecdb340da73145bcea80",
+  "catalog": "2713ab6a3a3305c6946e680a0213de7babf81e22ca3d28f2aa1628ad8a3c9fde",
+  "seed": 2026,
+  "rules": [
+    [
+      "default",
+      "raw"
+    ],
+    [
+      "f1",
+      "raw"
+    ],
+    [
+      "f2",
+      "raw"
+    ],
+    [
+      "empirical",
+      "raw"
+    ],
+    [
+      "bayes",
+      "raw"
+    ],
+    [
+      "bayes",
+      "platt"
+    ],
+    [
+      "bayes",
+      "isotonic"
+    ]
+  ],
+  "ratios": [
+    0.25,
+    0.5,
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    10,
+    15,
+    20
+  ],
+  "fractions": [
+    0.01,
+    0.05,
+    0.1,
+    0.2,
+    0.3
+  ],
+  "python": "3.14.2",
+  "versions": {
+    "numpy": "2.4.4",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.1",
+    "pandas": "3.0.2",
+    "joblib": "1.5.3",
+    "matplotlib": "3.10.9"
+  }
+}

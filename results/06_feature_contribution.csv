@@ -1,0 +1,7 @@
+﻿Scheme,Model,Unit,Rank,Feature,MeanAbsSHAP,SharePct
+Engineered,Gradient Boosting,log odds,3,ProductRelatedPageShare,0.22347413581848144,7.511674296212989
+Engineered,Gradient Boosting,log odds,5,ProductRelatedDurationShare,0.15562651595672128,5.231100661558552
+Engineered,Gradient Boosting,log odds,16,AverageProductPageDuration,0.014058539652675391,0.4725520945165207
+Engineered without PageValues,Random Forest,probability,6,AverageProductPageDuration,0.014138584158192753,6.439498577006456
+Engineered without PageValues,Random Forest,probability,8,ProductRelatedPageShare,0.011898910159612724,5.419426314787948
+Engineered without PageValues,Random Forest,probability,11,ProductRelatedDurationShare,0.009854725083063851,4.488390594075661

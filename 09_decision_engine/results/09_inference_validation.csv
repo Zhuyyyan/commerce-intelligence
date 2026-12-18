@@ -1,0 +1,13 @@
+﻿ModelID,Probability,N,MaxError,WithinTolerance
+base,raw,2466,0.0,True
+base,platt,2466,0.0,True
+base,isotonic,2466,0.0,True
+engineered,raw,2466,0.0,True
+engineered,platt,2466,0.0,True
+engineered,isotonic,2466,0.0,True
+base_no_pv,raw,2466,0.0,True
+base_no_pv,platt,2466,0.0,True
+base_no_pv,isotonic,2466,0.0,True
+engineered_no_pv,raw,2466,0.0,True
+engineered_no_pv,platt,2466,0.0,True
+engineered_no_pv,isotonic,2466,0.0,True

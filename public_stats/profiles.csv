@@ -1,0 +1,13 @@
+session_id,Administrative,Administrative_Duration,Informational,Informational_Duration,ProductRelated,ProductRelated_Duration,BounceRates,ExitRates,PageValues,SpecialDay,Month,OperatingSystems,Browser,Region,TrafficType,VisitorType,Weekend
+profile-01,0,9.551723,0,2.801277,1,28.437555,0.126927,0.154233,0.362196,0.063017,May,2,2,1,1,Returning_Visitor,False
+profile-02,1,25.198048,0,4.62352,3,129.004769,0.032273,0.074485,1.136666,0.060827,May,2,2,1,2,Returning_Visitor,False
+profile-03,1,36.016176,0,10.000061,6,238.248658,0.022037,0.051565,2.438308,0.072263,May,2,2,1,2,Returning_Visitor,False
+profile-04,1,49.354027,0,13.517103,9,348.511487,0.015606,0.040173,4.572832,0.054988,May,2,2,1,2,Returning_Visitor,False
+profile-05,2,49.909268,0,17.943254,12,480.597291,0.01167,0.031874,5.578969,0.058151,May,2,2,1,2,Returning_Visitor,False
+profile-06,2,64.334795,0,20.011399,16,634.030972,0.010422,0.029211,6.815817,0.060827,May,2,2,1,2,Returning_Visitor,False
+profile-07,2,79.034188,0,26.706644,20,832.163885,0.010059,0.026865,7.980474,0.065693,May,2,2,1,2,Returning_Visitor,False
+profile-08,3,98.547443,1,36.27717,26,991.881557,0.009797,0.025661,8.084109,0.072019,May,2,2,1,2,Returning_Visitor,False
+profile-09,3,114.053803,1,40.988701,33,1293.065125,0.00799,0.02307,8.898811,0.051338,May,2,2,1,2,Returning_Visitor,False
+profile-10,3,115.232273,1,40.819659,44,1639.194369,0.007705,0.022146,8.104443,0.057664,May,2,2,1,2,Returning_Visitor,False
+profile-11,4,133.881112,1,70.441061,64,2384.322421,0.006912,0.020352,8.321941,0.055474,Nov,2,2,1,2,Returning_Visitor,False
+profile-12,6,191.948163,2,131.940566,145,5271.860885,0.005855,0.018386,7.507617,0.046472,Nov,2,2,1,2,Returning_Visitor,False
