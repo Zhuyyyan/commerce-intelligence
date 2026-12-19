@@ -1,0 +1,63 @@
+{
+  "seed": 2026,
+  "default": "base_no_pv",
+  "models": {
+    "base": "Base",
+    "engineered": "Engineered",
+    "base_no_pv": "Base without PageValues",
+    "engineered_no_pv": "Engineered without PageValues"
+  },
+  "ratios": [
+    0.25,
+    0.5,
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    10,
+    15,
+    20
+  ],
+  "fractions": [
+    0.01,
+    0.05,
+    0.1,
+    0.2,
+    0.3
+  ],
+  "rules": [
+    [
+      "default",
+      "raw"
+    ],
+    [
+      "f1",
+      "raw"
+    ],
+    [
+      "f2",
+      "raw"
+    ],
+    [
+      "empirical",
+      "raw"
+    ],
+    [
+      "bayes",
+      "raw"
+    ],
+    [
+      "bayes",
+      "platt"
+    ],
+    [
+      "bayes",
+      "isotonic"
+    ]
+  ],
+  "boundary": "strict >",
+  "ties": "nearest 0.50 then lower",
+  "topk": "raw descending, source row ascending, floor capacity"
+}
